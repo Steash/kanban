@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Taak verwijderen?</h2>
+
+<mat-dialog-content>
+  <p>Deze actie kan niet ongedaan worden gemaakt.</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close type="button">Annuleren</button>
+  <button mat-flat-button [mat-dialog-close]="true" type="button">Verwijderen</button>
+</mat-dialog-actions>

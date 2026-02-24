@@ -1,0 +1,62 @@
+<mat-card class="task-card" appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      @if (editingTitle) {
+        <input
+          #titleInput
+          class="inline-input title-input"
+          type="text"
+          [value]="titleDraft"
+          maxlength="120"
+          aria-label="Taak titel"
+          (input)="titleDraft = $any($event.target).value"
+          (blur)="commitTitle()"
+          (keydown.enter)="onTitleEnter($event)"
+          (keydown.escape)="cancelTitle()"
+          (mousedown)="$event.stopPropagation()"
+        />
+      } @else {
+        <button
+          type="button"
+          class="inline-trigger title-trigger"
+          (click)="startTitleEdit()"
+          (mousedown)="$event.stopPropagation()"
+        >
+          {{ task().title }}
+        </button>
+      }
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    @if (editingDescription) {
+      <textarea
+        #descriptionInput
+        class="inline-input description-input"
+        rows="3"
+        [value]="descriptionDraft"
+        maxlength="240"
+        aria-label="Taak omschrijving"
+        (input)="descriptionDraft = $any($event.target).value"
+        (blur)="commitDescription()"
+        (keydown.escape)="cancelDescription()"
+        (mousedown)="$event.stopPropagation()"
+      ></textarea>
+    } @else {
+      <button
+        type="button"
+        class="inline-trigger description-trigger"
+        (click)="startDescriptionEdit()"
+        (mousedown)="$event.stopPropagation()"
+      >
+        {{ task().description }}
+      </button>
+    }
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-icon-button type="button" aria-label="Verwijder taak" (click)="onDelete()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

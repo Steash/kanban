@@ -1,1 +1,99 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$kanban-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$orange-palette
+    ),
+    density: (
+      scale: 0
+    )
+  )
+);
+
+:root {
+  @include mat.all-component-themes($kanban-theme);
+
+  --color-bg-page: #f3f8fc;
+  --color-bg-accent-cool: rgb(63 180 232 / 16%);
+  --color-bg-accent-warm: rgb(255 159 67 / 20%);
+
+  --color-surface-primary: #ffffff;
+  --color-surface-primary-muted: #f0f7fe;
+  --color-surface-secondary: #f9fcff;
+  --color-surface-secondary-muted: #f2f7fb;
+  --color-surface-input: #ffffff;
+
+  --color-text-primary: #0f3448;
+  --color-text-secondary: #44687f;
+  --color-border-default: #c6dceb;
+  --color-danger-text: #b3261e;
+
+  --color-status-todo-fg: #2e5a8e;
+  --color-status-todo-bg: #dce9ff;
+  --color-status-progress-fg: #87651e;
+  --color-status-progress-bg: #fff1cf;
+  --color-status-done-fg: #2f6a4b;
+  --color-status-done-bg: #dff6e9;
+
+  --shadow-surface-strong: 0 14px 30px rgb(16 54 75 / 10%);
+  --shadow-card: 0 8px 20px rgb(17 47 65 / 8%);
+  --shadow-drag: 0 10px 24px rgb(15 79 112 / 20%);
+
+  /* Backward-compatible aliases for existing component styles. */
+  --kanban-text: var(--color-text-primary);
+  --kanban-text-soft: var(--color-text-secondary);
+  --kanban-border: var(--color-border-default);
+}
+
+[data-theme='dark'] {
+  --color-bg-page: #0c1f2c;
+  --color-bg-accent-cool: rgb(63 180 232 / 20%);
+  --color-bg-accent-warm: rgb(255 159 67 / 18%);
+
+  --color-surface-primary: #173145;
+  --color-surface-primary-muted: #1d3a50;
+  --color-surface-secondary: #163247;
+  --color-surface-secondary-muted: #1a3850;
+  --color-surface-input: #10293a;
+
+  --color-text-primary: #e4f3ff;
+  --color-text-secondary: #a7c0d1;
+  --color-border-default: #3f6077;
+  --color-danger-text: #ffb4ab;
+
+  --color-status-todo-fg: #bad3ff;
+  --color-status-todo-bg: #1d4470;
+  --color-status-progress-fg: #f2dba5;
+  --color-status-progress-bg: #59441d;
+  --color-status-done-fg: #bce8ce;
+  --color-status-done-bg: #214d39;
+
+  --shadow-surface-strong: 0 14px 30px rgb(2 14 22 / 35%);
+  --shadow-card: 0 8px 20px rgb(2 14 22 / 30%);
+  --shadow-drag: 0 10px 24px rgb(2 14 22 / 45%);
+
+  --kanban-text: var(--color-text-primary);
+  --kanban-text-soft: var(--color-text-secondary);
+  --kanban-border: var(--color-border-default);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+}

@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>Nieuwe taak</h2>
+
+<mat-dialog-content>
+  <form class="task-form" [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Titel</mat-label>
+      <input matInput formControlName="title" />
+      @if (form.controls.title.hasError('required')) {
+        <mat-error>Titel is verplicht</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Omschrijving</mat-label>
+      <textarea matInput rows="3" formControlName="description"></textarea>
+      @if (form.controls.description.hasError('required')) {
+        <mat-error>Omschrijving is verplicht</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option [value]="TASK_STATUS.Todo">To Do</mat-option>
+        <mat-option [value]="TASK_STATUS.InProgress">In Progress</mat-option>
+        <mat-option [value]="TASK_STATUS.Done">Done</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close type="button">Annuleren</button>
+  <button mat-flat-button type="button" (click)="submit()">Opslaan</button>
+</mat-dialog-actions>

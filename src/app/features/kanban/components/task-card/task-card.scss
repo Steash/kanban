@@ -1,0 +1,65 @@
+.task-card {
+  border-radius: 16px;
+  border-color: color-mix(in srgb, var(--kanban-border) 75%, var(--color-surface-primary));
+  background: linear-gradient(
+    170deg,
+    var(--color-surface-primary) 0%,
+    var(--color-surface-secondary) 100%
+  );
+  box-shadow: var(--shadow-card);
+
+  mat-card-header {
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  mat-card-title {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-right: 0.5rem;
+  }
+
+  .inline-trigger {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    width: 100%;
+    cursor: text;
+  }
+
+  .title-trigger {
+    font-weight: 600;
+  }
+
+  .description-trigger {
+    color: var(--kanban-text-soft);
+    font-size: 0.92rem;
+  }
+
+  .inline-input {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    border: 1px solid color-mix(in srgb, var(--kanban-border) 60%, var(--color-surface-primary));
+    border-radius: 8px;
+    background: var(--color-surface-input);
+    padding: 0.3rem 0.45rem;
+  }
+
+  .description-input {
+    font-size: 0.92rem;
+    color: var(--kanban-text-soft);
+    resize: vertical;
+    min-height: 5.25rem;
+  }
+
+  mat-card-actions {
+    padding: 0 0.25rem 0.25rem;
+  }
+}

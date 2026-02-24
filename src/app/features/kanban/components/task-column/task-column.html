@@ -1,0 +1,30 @@
+<section class="column">
+  <header class="column-header">
+    <h2>{{ title() }}</h2>
+    <span
+      class="count"
+      [class.count-todo]="status() === TASK_STATUS.Todo"
+      [class.count-in-progress]="status() === TASK_STATUS.InProgress"
+      [class.count-done]="status() === TASK_STATUS.Done"
+    >
+      {{ tasks().length }}
+    </span>
+  </header>
+
+  <div
+    class="card-list"
+    cdkDropList
+    [id]="listId()"
+    [cdkDropListData]="tasks()"
+    [cdkDropListConnectedTo]="connectedTo()"
+    (cdkDropListDropped)="dropped.emit($event)"
+  >
+    @for (task of tasks(); track task.id) {
+      <div cdkDrag [cdkDragData]="task" class="card-wrapper">
+        <app-task-card [task]="task" (update)="updateTask.emit($event)" (delete)="deleteTask.emit($event)" />
+      </div>
+    } @empty {
+      <div class="empty-state">Sleep taken hierheen</div>
+    }
+  </div>
+</section>

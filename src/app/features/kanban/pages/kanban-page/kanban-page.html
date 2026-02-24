@@ -1,0 +1,55 @@
+<div class="board-shell">
+  <header class="board-header">
+    <div>
+      <p class="caption">Taken</p>
+      <h1>Kanban Board</h1>
+    </div>
+
+    <button mat-flat-button type="button" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Nieuwe taak
+    </button>
+  </header>
+
+  @if (store.error(); as error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (store.loading() && !store.tasks().length) {
+    <div class="loading-wrap">
+      <mat-spinner diameter="42" />
+    </div>
+  }
+
+  <section class="board-grid" aria-label="Kanban columns">
+    <app-task-column
+      [title]="'To Do'"
+      [status]="TASK_STATUS.Todo"
+      [tasks]="store.todoTasks()"
+      [connectedTo]="connectedDropLists"
+      (dropped)="onDrop($event, TASK_STATUS.Todo)"
+      (updateTask)="onInlineTaskUpdate($event)"
+      (deleteTask)="onDeleteTask($event)"
+    />
+
+    <app-task-column
+      [title]="'In Progress'"
+      [status]="TASK_STATUS.InProgress"
+      [tasks]="store.inProgressTasks()"
+      [connectedTo]="connectedDropLists"
+      (dropped)="onDrop($event, TASK_STATUS.InProgress)"
+      (updateTask)="onInlineTaskUpdate($event)"
+      (deleteTask)="onDeleteTask($event)"
+    />
+
+    <app-task-column
+      [title]="'Done'"
+      [status]="TASK_STATUS.Done"
+      [tasks]="store.doneTasks()"
+      [connectedTo]="connectedDropLists"
+      (dropped)="onDrop($event, TASK_STATUS.Done)"
+      (updateTask)="onInlineTaskUpdate($event)"
+      (deleteTask)="onDeleteTask($event)"
+    />
+  </section>
+</div>

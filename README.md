@@ -2,6 +2,12 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
 
+## Application documentation
+
+For implementation details about architecture, patterns, and design decisions (including rationale), see:
+
+- [Architecture Documentation](./docs/ARCHITECTURE.md)
+
 ## Development server
 
 To start a local development server, run:
