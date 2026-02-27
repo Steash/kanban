@@ -39,6 +39,7 @@
         aria-label="Taak omschrijving"
         (input)="descriptionDraft = $any($event.target).value"
         (blur)="commitDescription()"
+        (keydown)="onDescriptionKeydown($event)"
         (keydown.escape)="cancelDescription()"
         (mousedown)="$event.stopPropagation()"
       ></textarea>

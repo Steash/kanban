@@ -212,6 +212,53 @@ describe('TaskCard', () => {
     });
   });
 
+  it('commits description on Enter and prevents default', () => {
+    const spy = vi.fn();
+    const event = { key: 'Enter', preventDefault: vi.fn() } as unknown as KeyboardEvent;
+    (component as unknown as { descriptionDraft: string }).descriptionDraft = 'Via Enter';
+    component.update.subscribe(spy);
+
+    component.onDescriptionKeydown(event);
+
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith({
+      id: 'task-1',
+      changes: { description: 'Via Enter' }
+    });
+  });
+
+  it('commits description on Shift+Enter and prevents default', () => {
+    const spy = vi.fn();
+    const event = {
+      key: 'Enter',
+      shiftKey: true,
+      preventDefault: vi.fn()
+    } as unknown as KeyboardEvent;
+    (component as unknown as { descriptionDraft: string }).descriptionDraft = 'Via Shift Enter';
+    component.update.subscribe(spy);
+
+    component.onDescriptionKeydown(event);
+
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith({
+      id: 'task-1',
+      changes: { description: 'Via Shift Enter' }
+    });
+  });
+
+  it('normalizes multiline description to single-line text when committing', () => {
+    const spy = vi.fn();
+    component.update.subscribe(spy);
+
+    (component as unknown as { descriptionDraft: string }).descriptionDraft = 'Line 1\nLine 2';
+    component.commitDescription();
+
+    expect(spy).toHaveBeenCalledWith({
+      id: 'task-1',
+      changes: { description: 'Line 1 Line 2' }
+    });
+  });
+
   it('does not emit description update when description is blank or unchanged', () => {
     const spy = vi.fn();
     component.update.subscribe(spy);

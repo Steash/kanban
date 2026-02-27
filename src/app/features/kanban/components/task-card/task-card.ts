@@ -67,6 +67,16 @@ export class TaskCard {
     this.commitTitle();
   }
 
+  onDescriptionKeydown(event: Event): void {
+    const keyboardEvent = event as KeyboardEvent;
+    if (keyboardEvent.key !== 'Enter') {
+      return;
+    }
+
+    event.preventDefault();
+    this.commitDescription();
+  }
+
   commitTitle(): void {
     this.editingTitle = false;
     const nextTitle = this.titleDraft.trim();
@@ -87,7 +97,7 @@ export class TaskCard {
 
   commitDescription(): void {
     this.editingDescription = false;
-    const nextDescription = this.descriptionDraft.trim();
+    const nextDescription = this.normalizeDescription(this.descriptionDraft);
     if (!nextDescription || nextDescription === this.task().description) {
       return;
     }
@@ -101,5 +111,9 @@ export class TaskCard {
   cancelDescription(): void {
     this.editingDescription = false;
     this.descriptionDraft = this.task().description;
+  }
+
+  private normalizeDescription(value: string): string {
+    return value.replace(/\s+/g, ' ').trim();
   }
 }
