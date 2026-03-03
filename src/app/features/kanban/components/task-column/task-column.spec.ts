@@ -49,10 +49,10 @@ describe('TaskColumn', () => {
     fixture.detectChanges();
 
     const title = fixture.nativeElement.querySelector('h2');
-    const count = fixture.nativeElement.querySelector('.count');
+    const badge = fixture.nativeElement.querySelector('app-status-badge .badge');
 
     expect(title?.textContent?.trim()).toBe('To Do');
-    expect(count?.textContent?.trim()).toBe('2');
+    expect(badge?.textContent?.trim()).toBe('2');
     expect(component.listId()).toBe(`column-${TASK_STATUS.Todo}`);
   });
 

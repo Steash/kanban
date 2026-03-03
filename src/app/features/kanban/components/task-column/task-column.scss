@@ -1,51 +1,27 @@
 .column {
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
-  border: 1px solid var(--kanban-border);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-default);
   background: linear-gradient(
     180deg,
     var(--color-surface-secondary) 0%,
     var(--color-surface-secondary-muted) 100%
   );
-  padding: 1rem;
+  padding: var(--space-4);
 }
 
 .column-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 
   h2 {
     margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--kanban-text);
-  }
-
-  .count {
-    min-width: 1.9rem;
-    padding: 0.2rem 0.5rem;
-    border-radius: 999px;
-    text-align: center;
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
-
-  .count-todo {
-    color: var(--color-status-todo-fg);
-    background: var(--color-status-todo-bg);
-  }
-
-  .count-in-progress {
-    color: var(--color-status-progress-fg);
-    background: var(--color-status-progress-bg);
-  }
-
-  .count-done {
-    color: var(--color-status-done-fg);
-    background: var(--color-status-done-bg);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    color: var(--color-text-primary);
   }
 }
 
@@ -59,19 +35,9 @@
   cursor: grab;
 }
 
-.empty-state {
-  border: 1px dashed var(--kanban-border);
-  border-radius: 14px;
-  min-height: 120px;
-  display: grid;
-  place-items: center;
-  color: var(--kanban-text-soft);
-  font-size: 0.9rem;
-}
-
 .cdk-drag-preview {
   box-sizing: border-box;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-drag);
 }
 

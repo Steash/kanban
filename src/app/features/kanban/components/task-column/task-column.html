@@ -1,14 +1,7 @@
 <section class="column">
   <header class="column-header">
     <h2>{{ title() }}</h2>
-    <span
-      class="count"
-      [class.count-todo]="status() === TASK_STATUS.Todo"
-      [class.count-in-progress]="status() === TASK_STATUS.InProgress"
-      [class.count-done]="status() === TASK_STATUS.Done"
-    >
-      {{ tasks().length }}
-    </span>
+    <app-status-badge [status]="status()" [count]="tasks().length" />
   </header>
 
   <div
@@ -24,7 +17,7 @@
         <app-task-card [task]="task" (update)="updateTask.emit($event)" (delete)="deleteTask.emit($event)" />
       </div>
     } @empty {
-      <div class="empty-state">Sleep taken hierheen</div>
+      <app-empty-state message="Sleep taken hierheen" />
     }
   </div>
 </section>

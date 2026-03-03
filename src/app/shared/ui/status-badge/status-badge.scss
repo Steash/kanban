@@ -1,0 +1,27 @@
+:host {
+  display: contents;
+}
+
+.badge {
+  min-width: 1.9rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+
+  &.badge-todo {
+    color: var(--color-status-todo-fg);
+    background: var(--color-status-todo-bg);
+  }
+
+  &.badge-progress {
+    color: var(--color-status-progress-fg);
+    background: var(--color-status-progress-bg);
+  }
+
+  &.badge-done {
+    color: var(--color-status-done-fg);
+    background: var(--color-status-done-bg);
+  }
+}

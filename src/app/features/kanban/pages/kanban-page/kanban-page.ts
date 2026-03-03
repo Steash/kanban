@@ -6,9 +6,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { TASK_STATUS, Task, TaskStatus } from '../../../../core/models/task.model';
+import { ConfirmDialog, ConfirmDialogData } from '../../../../shared/ui';
 import { TaskUpdateEvent } from '../../components/task-card/task-card';
 import { TaskColumn } from '../../components/task-column/task-column';
-import { DeleteConfirmDialog } from '../../components/delete-confirm-dialog/delete-confirm-dialog';
 import { TaskDialog, TaskDialogResult } from '../../components/task-dialog/task-dialog';
 import { KanbanStore } from '../../state/kanban.store';
 
@@ -63,9 +63,14 @@ export class KanbanPage implements OnInit {
   }
 
   onDeleteTask(taskId: string): void {
-    const dialogRef = this.dialog.open(DeleteConfirmDialog, {
+    const dialogRef = this.dialog.open(ConfirmDialog, {
       width: '360px',
-      maxWidth: '92vw'
+      maxWidth: '92vw',
+      data: {
+        title: 'Taak verwijderen?',
+        message: 'Deze actie kan niet ongedaan worden gemaakt.',
+        confirmLabel: 'Verwijderen'
+      } satisfies ConfirmDialogData
     });
 
     dialogRef.afterClosed().subscribe((confirmed?: boolean) => {

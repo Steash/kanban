@@ -1,0 +1,6 @@
+<span
+  class="badge"
+  [class.badge-todo]="status() === TASK_STATUS.Todo"
+  [class.badge-progress]="status() === TASK_STATUS.InProgress"
+  [class.badge-done]="status() === TASK_STATUS.Done"
+>{{ count() }}</span>

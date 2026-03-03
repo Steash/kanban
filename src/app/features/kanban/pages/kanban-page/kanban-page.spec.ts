@@ -123,6 +123,7 @@ describe('KanbanPage', () => {
     const fixture = TestBed.createComponent(KanbanPage);
     fixture.detectChanges();
 
+    // Why not errorMessage like below
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Could not load tasks');
   });
