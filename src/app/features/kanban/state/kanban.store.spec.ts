@@ -96,7 +96,7 @@ describe('KanbanStore', () => {
     expect(store.error()).toBe('Could not load tasks');
   });
 
-  it('creates a task then reloads tasks', async () => {
+  it('adds task optimistically and replaces with server response', async () => {
     const payload = {
       title: 'Created task',
       description: 'Created description',
@@ -106,8 +106,9 @@ describe('KanbanStore', () => {
     await store.addTask(payload);
 
     expect(api.createTask).toHaveBeenCalledWith(payload);
-    expect(api.listTasks).toHaveBeenCalledTimes(1);
-    expect(store.tasks().length).toBe(3);
+    expect(api.listTasks).not.toHaveBeenCalled();
+    expect(store.tasks().length).toBe(1);
+    expect(store.tasks()[0].id).toBe(sampleTasks[0].id);
     expect(store.loading()).toBe(false);
     expect(store.error()).toBeNull();
   });
@@ -139,12 +140,14 @@ describe('KanbanStore', () => {
     expect(store.error()).toBe('Could not create task');
   });
 
-  it('updates a task then reloads tasks', async () => {
+  it('updates task optimistically and confirms with server response', async () => {
+    await store.loadTasks();
     await store.updateTask('1', { title: 'Updated title' });
 
     expect(api.updateTask).toHaveBeenCalledWith('1', { title: 'Updated title' });
     expect(api.listTasks).toHaveBeenCalledTimes(1);
     expect(store.tasks().length).toBe(3);
+    expect(store.tasks().find((t) => t.id === '1')?.title).toBe(sampleTasks[0].title);
     expect(store.loading()).toBe(false);
     expect(store.error()).toBeNull();
   });
@@ -159,12 +162,14 @@ describe('KanbanStore', () => {
     expect(store.error()).toBe('Could not update task');
   });
 
-  it('deletes a task then reloads tasks', async () => {
+  it('deletes task optimistically without a follow-up fetch', async () => {
+    await store.loadTasks();
     await store.deleteTask('1');
 
     expect(api.deleteTask).toHaveBeenCalledWith('1');
     expect(api.listTasks).toHaveBeenCalledTimes(1);
-    expect(store.tasks().length).toBe(3);
+    expect(store.tasks().length).toBe(2);
+    expect(store.tasks().find((t) => t.id === '1')).toBeUndefined();
     expect(store.loading()).toBe(false);
     expect(store.error()).toBeNull();
   });
